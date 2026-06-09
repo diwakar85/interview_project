@@ -4,11 +4,11 @@ import 'package:flutter/foundation.dart';
 
 class LocationService {
   
-  // 1. Coordinates fetch karne wala function (Jo pehle banaya tha)
+ 
   Future<Position> getCurrentLiveLocation() async {
     if (kIsWeb) {
       return Position(
-        latitude: 21.1702, longitude: 72.8311, // Default fallback coordinates
+        latitude: 21.1702, longitude: 72.8311, // Default fallback coordinates add
         timestamp: DateTime.now(), accuracy: 1.0, altitude: 0.0,
         heading: 0.0, speed: 0.0, speedAccuracy: 0.0, altitudeAccuracy: 0.0, headingAccuracy: 0.0,
       );
@@ -33,10 +33,10 @@ class LocationService {
     );
   }
 
-  // 2. NEW FUNCTION: Coordinates se Exact Location Name (Address) nikalna
+ 
   Future<String> getExactAddressFromCoords(Position position) async {
     try {
-      // Coordinates ko pass karke placemarks ki list nikalenge
+    
       List<Placemark> placemarks = await placemarkFromCoordinates(
         position.latitude, 
         position.longitude
@@ -45,9 +45,6 @@ class LocationService {
       if (placemarks.isNotEmpty) {
         Placemark place = placemarks[0];
         
-        // Aap yahan se Locality, SubLocality, ya AdministrativeArea nikal sakte hain
-        // place.locality = City (e.g., Surat)
-        // place.subLocality = Area (e.g., Adajan)
         String areaName = place.subLocality ?? place.locality ?? "Unknown Area";
         String cityName = place.locality ?? "";
         
